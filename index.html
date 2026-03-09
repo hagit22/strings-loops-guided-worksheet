@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>דף עבודה מודרך - לולאות ומחרוזות</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      color: #2d3748;
+      margin: 0;
+      padding: 20px;
+      direction: rtl;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 40px 50px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 {
+      text-align: center;
+      color: #2b4a8f;
+      font-size: 1.8rem;
+      border-bottom: 3px solid #2b4a8f;
+      padding-bottom: 15px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #666;
+      margin-bottom: 35px;
+      font-size: 1rem;
+    }
+
+    .intro-box {
+      background: #eef2ff;
+      border-right: 4px solid #2b4a8f;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin-bottom: 35px;
+      font-size: 1rem;
+    }
+
+    .exercise {
+      margin-bottom: 45px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .exercise-header {
+      background: #2b4a8f;
+      color: white;
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+
+    .exercise-body {
+      padding: 25px;
+    }
+
+    .task-description {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    .step {
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      font-weight: bold;
+      color: #2b4a8f;
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      margin: 0 0 8px 0;
+    }
+
+    .hint-btn {
+      background: none;
+      border: 1.5px solid #aaa;
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 0.9rem;
+      color: #555;
+      cursor: pointer;
+      margin-top: 6px;
+      font-family: inherit;
+      direction: rtl;
+      transition: all 0.2s ease;
+    }
+
+    .hint-btn:hover {
+      border-color: #2b4a8f;
+      color: #2b4a8f;
+    }
+
+    .hint-content {
+      display: none;
+      background: #fffbea;
+      border: 1px solid #f6d860;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .hint-content.visible {
+      display: block;
+    }
+
+    code {
+      font-family: 'Courier New', monospace;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .code-block {
+      display: block;
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 15px 20px;
+      border-radius: 8px;
+      margin: 10px 0;
+      white-space: pre;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      font-family: 'Courier New', monospace;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 20px 0;
+    }
+
+    .file-nudge {
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      border-radius: 8px;
+      padding: 10px 16px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      color: #166534;
+    }
+
+    .later-section {
+      margin-top: 60px;
+      border-top: 3px dashed #cbd5e0;
+      padding-top: 30px;
+    }
+
+    .later-note {
+      text-align: center;
+      color: #888;
+      font-size: 0.95rem;
+      margin-bottom: 30px;
+      font-style: italic;
+    }
+
+    .advanced-tag {
+      display: inline-block;
+      background: #f0fdf4;
+      border: 1px solid #86efac;
+      color: #166534;
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-size: 0.85rem;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <h1>דף עבודה מודרך</h1>
+  <div class="subtitle">שילוב לולאות ומחרוזות</div>
+
+  <div class="intro-box">
+    <strong>לפני שמתחילים:</strong> הדף הזה מלווה אתכם צעד אחר צעד דרך התרגילים.
+    אחרי כל שאלה תמצאו כפתור קטן – אם אתם תקועים, לחצו עליו לרמז.
+    נסו קודם לחשוב לבד!
+  </div>
+
+  <!-- ===== STARTER CODE & FILE SETUP ===== -->
+  <div class="exercise">
+    <div class="exercise-header">קובץ הפרויקט – לפני שמתחילים</div>
+    <div class="exercise-body">
+      <p>צרו פרויקט חדש ב-Visual Studio. שם הקובץ: <code>LoopsAndStrings.cs</code></p>
+      <p>הנה המבנה שאתם עובדים לתוכו. שימו לב: ה-<code>Main</code> קורא לכל פעולה בתורה. המשימה שלכם היא לממש כל פעולה.</p>
+      <div class="code-block">using System;
+
+class Program
+{
+    static void Main()
+    {
+        Exercise1();
+        Exercise2();
+        Exercise3();
+        Exercise4();
+        Exercise5();
+    }
+
+    static void Exercise1()
+    {
+        // כתבו כאן את הקוד לתרגיל 1
+    }
+
+    static void Exercise2()
+    {
+        // כתבו כאן את הקוד לתרגיל 2
+    }
+
+    static void Exercise3()
+    {
+        // כתבו כאן את הקוד לתרגיל 3
+    }
+
+    static void Exercise4()
+    {
+        // כתבו כאן את הקוד לתרגיל 4
+    }
+
+    static void Exercise5()
+    {
+        // כתבו כאן את הקוד לתרגיל 5
+    }
+}</div>
+      <p>עכשיו עברו תרגיל תרגיל, כתבו את הקוד, ואחרי כל תרגיל – העתיקו אותו למקומו בקובץ.</p>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 1 ===== -->
+  <div class="exercise">
+    <div class="exercise-header">תרגיל 1 – ספירת מופעים של תו</div>
+    <div class="exercise-body">
+      <div class="task-description">
+        קולטים מחרוזת וקולטים תו. מדפיסים כמה מופעים של התו יש במחרוזת.
+      </div>
+
+      <div class="step">
+        <div class="step-label">שלב א׳ – לפני הקוד</div>
+        <p>קחו דף ועט. כתבו מילה כלשהי ובחרו תו. ספרו בעצמכם כמה פעמים התו מופיע במילה.</p>
+        <p>למשל: המילה <code>"hello"</code> והתו <code>'l'</code> – כמה פעמים מופיע?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 תשובה</button>
+        <div class="hint-content">מופיע 2 פעמים – במיקום 2 ובמיקום 3.</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">שלב ב׳ – איך עברתם על המילה?</div>
+        <p>כשספרתם בעצמכם – מאיפה התחלתם? לאן הלכתם? מה בדקתם בכל פעם?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          עברתם מהתחלה לסוף, תו אחרי תו. בכל פעם בדקתם: האם התו הנוכחי הוא התו שאנחנו מחפשים?
+          זה בדיוק מה שהלולאה תעשה!
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">שלב ג׳ – איך עוברים על מחרוזת בלולאה?</div>
+        <p>באמצעות מה יודעים מה אורך המחרוזת? כיצד ניגשים לתו במיקום מסוים?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          <span style="display:block;margin-bottom:8px;">משתמשים ב- <code>text.Length</code> לאורך, וב- <code>text[i]</code> לתו במיקום i.</span>
+          <span style="display:block;margin-bottom:8px;">⚠️ שימו לב: האינדקס מתחיל מ- 0, לא מ- 1!</span>
+          <div class="code-block">for (int i = 0; i &lt; text.Length; i++)
+{
+    // text[i] is the character at position i
+}</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">שלב ד׳ – איך נספור?</div>
+        <p>אנחנו צריכים לזכור כמה פעמים מצאנו את התו. איזה משתנה נצטרך? מה הערך ההתחלתי שלו?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          צריך משתנה מונה, מאותחל ל- 0 לפני הלולאה.
+          בתוך הלולאה, אם <code>text[i] == tav</code>, מגדילים את המונה ב-1.
+        </div>
+      </div>
+
+      <div class="file-nudge">
+        ✅ סיימתם? העתיקו את הקוד לתוך <code>Exercise1()</code> בקובץ <code>LoopsAndStrings.cs</code>.
+        שימו לב: הקליטה מהמשתמש והדפסת הפלט – הכל בתוך הפעולה.
+      </div>
+      <div class="file-nudge" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af; margin-top:8px;">
+        📋 עברו לקובץ <code>TestingTables.docx</code> והשלימו את טבלת הבדיקות לתרגיל 1.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 2 ===== -->
+  <div class="exercise">
+    <div class="exercise-header">תרגיל 2 – ספירת מילים במשפט</div>
+    <div class="exercise-body">
+      <div class="task-description">
+        קולטים משפט. מדפיסים כמה מילים יש במשפט. מזהים מילה לפי זה שאחריה יש רווח.
+      </div>
+
+      <div class="step">
+        <div class="step-label">נסו דוגמה</div>
+        <p>קחו את המשפט <code>"hello world"</code>. כמה רווחים יש בו? כמה מילים יש בו?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 תשובה</button>
+        <div class="hint-content">יש רווח אחד, אבל יש 2 מילים. כלומר – ספירת הרווחים לבד לא מספיקה!</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">מה לספור בלולאה?</div>
+        <p>אם נספור רווחים ונקבל 1 – מה עלינו לעשות כדי לקבל את מספר המילים הנכון?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">מוסיפים 1 לתוצאה בסוף – כי המילה האחרונה לא מסתיימת ברווח ולא נספרת.</div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">מה הבדיקה בתוך הלולאה?</div>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">בודקים אם <code>text[i] == ' '</code> (רווח). אם כן – מגדילים מונה.</div>
+      </div>
+
+      <div class="file-nudge">
+        ✅ סיימתם? העתיקו את הקוד לתוך <code>Exercise2()</code> בקובץ <code>LoopsAndStrings.cs</code>.
+      </div>
+      <div class="file-nudge" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af; margin-top:8px;">
+        📋 עברו לקובץ <code>TestingTables.docx</code> והשלימו את טבלת הבדיקות לתרגיל 2.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 3 ===== -->
+  <div class="exercise">
+    <div class="exercise-header">תרגיל 3 – טקסט עד הנקודה</div>
+    <div class="exercise-body">
+      <div class="task-description">
+        קולטים טקסט. מדפיסים את הטקסט עד הנקודה הראשונה.
+      </div>
+
+      <div class="step">
+        <div class="step-label">מה שונה כאן לעומת תרגיל 1?</div>
+        <p>הפעם אנחנו לא סופרים – אנחנו מדפיסים. ולא עוברים על כל המחרוזת – עוצרים באמצע.</p>
+        <p>זכרו: עדיין צריך <strong>לולאה</strong> שעוברת תו אחרי תו על כל המחרוזת. בתוך הלולאה – בכל איטרציה – בודקים את התו הנוכחי ומחליטים אם להדפיס אותו.</p>
+        <p>אז מה התנאי שבו נדפיס את התו הנוכחי?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          מדפיסים כל עוד התו הנוכחי אינו נקודה.<br>
+          כלומר: <code>if (text[i] != '.')</code> – הדפיסו את <code>text[i]</code>.<br>
+          כשמגיעים לנקודה – פשוט לא מדפיסים, הלולאה ממשיכה אבל לא יהיו יותר תווים להדפיס.
+        </div>
+      </div>
+
+      <div class="file-nudge">
+        ✅ סיימתם? העתיקו את הקוד לתוך <code>Exercise3()</code> בקובץ <code>LoopsAndStrings.cs</code>.
+      </div>
+      <div class="file-nudge" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af; margin-top:8px;">
+        📋 עברו לקובץ <code>TestingTables.docx</code> והשלימו את טבלת הבדיקות לתרגיל 3.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 4 ===== -->
+  <div class="exercise">
+    <div class="exercise-header">תרגיל 4 – טקסט בין סוגריים</div>
+    <div class="exercise-body">
+      <div class="task-description">
+        קולטים טקסט. מדפיסים רק את הטקסט שנמצא בין הסוגריים.
+        (מניחים שיש זוג אחד של סוגריים תקינים, באמצע הטקסט)
+      </div>
+
+      <div class="step">
+        <div class="step-label">מה צריך לזהות כאן?</div>
+        <p>יש שני אירועים חשובים בלולאה. מה הם?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          מציאת הסוגר הפותח <code>'('</code> – מכאן מתחילים להדפיס.<br>
+          מציאת הסוגר הסוגר <code>')'</code> – כאן עוצרים.
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">איך נדע מתי אנחנו "בתוך" הסוגריים?</div>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          אפשר להשתמש במשתנה בוליאני <code>inside</code> שמתחיל כ- <code>false</code>,
+          הופך ל- <code>true</code> כשמוצאים <code>'('</code>,
+          וחוזר ל- <code>false</code> כשמוצאים <code>')'</code>.
+          מדפיסים רק כשהוא <code>true</code>.
+        </div>
+      </div>
+
+      <div class="file-nudge">
+        ✅ סיימתם? העתיקו את הקוד לתוך <code>Exercise4()</code> בקובץ <code>LoopsAndStrings.cs</code>.
+      </div>
+      <div class="file-nudge" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af; margin-top:8px;">
+        📋 עברו לקובץ <code>TestingTables.docx</code> והשלימו את טבלת הבדיקות לתרגיל 4.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXERCISE 5 ===== -->
+  <div class="exercise">
+    <div class="exercise-header">תרגיל 5 – פלינדרום</div>
+    <div class="exercise-body">
+      <div class="task-description">
+        קולטים טקסט. בודקים ומדפיסים האם המחרוזת היא פלינדרום.
+        למשל: <code>"12321"</code> – אותו דבר מהתחלה לסוף ומהסוף להתחלה.
+      </div>
+
+      <div class="step">
+        <div class="step-label">מה הרעיון?</div>
+        <p>מה משווים למה כדי לבדוק פלינדרום?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          משווים את התו הראשון לאחרון, השני ללפני-אחרון, וכן הלאה.
+          אם מצאנו זוג אחד שלא תואם – זה לא פלינדרום.
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">איך מגיעים לתו האחרון? ולפני-האחרון?</div>
+        <p>אם האינדקס של התו הנוכחי הוא <code>i</code>, מה האינדקס של התו המקביל מהצד השני?</p>
+        <p>נסו עם דוגמה: המחרוזת <code>"abcba"</code> (אורך 5). מה האינדקס של התו האחרון? של לפני-האחרון?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 תשובה</button>
+        <div class="hint-content">
+          התו האחרון נמצא באינדקס 4, כלומר <code>text.Length - 1</code>.<br>
+          לפני-האחרון: אינדקס 3, כלומר <code>text.Length - 2</code>.<br>
+          בכלליות, התו המקביל ל- <code>i</code> הוא: <code>text[text.Length - 1 - i]</code>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <div class="step">
+        <div class="step-label">עד איפה רצה הלולאה?</div>
+        <p>אם נעבור על כל המחרוזת – מה הבעיה?</p>
+        <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+        <div class="hint-content">
+          נשווה כל זוג פעמיים! מספיק לרוץ עד אמצע המחרוזת: <code>i &lt; text.Length / 2</code>
+        </div>
+      </div>
+
+      <div class="file-nudge">
+        ✅ סיימתם? העתיקו את הקוד לתוך <code>Exercise5()</code> בקובץ <code>LoopsAndStrings.cs</code>.
+        זה התרגיל האחרון – הקובץ שלכם אמור עכשיו להיות מלא!
+      </div>
+      <div class="file-nudge" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af; margin-top:8px;">
+        📋 עברו לקובץ <code>TestingTables.docx</code> והשלימו את טבלת הבדיקות לתרגיל 5.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SEPARATOR FOR LATER EXERCISES ===== -->
+  <div class="later-section">
+    <div class="later-note">
+      — המשך הדף מיועד לשלב הבא —<br>
+      עיינו בו רק אחרי שסיימתם והגשתם את הקובץ <code>LoopsAndStrings.cs</code> ואת דף הבדיקות <code>TestingTables.docx</code> —
+    </div>
+
+    <!-- ===== EXERCISE 7 ===== -->
+    <div class="exercise">
+      <div class="exercise-header">תרגיל 7 – לולאה ב- Main לבחירת תרגיל</div>
+      <div class="exercise-body">
+        <div class="task-description">
+          כותבים את <code>Main</code> בתור לולאה שמבקשת מהמשתמש לבחור איזה תרגיל להריץ.
+          אם המשתמש מבקש מספר 0 – התוכנית נעצרת.
+        </div>
+
+        <div class="step">
+          <div class="step-label">קובץ חדש</div>
+          <p>צרו פרויקט חדש ב-Visual Studio. שם הקובץ: <code>MenuLoop.cs</code></p>
+          <p>העתיקו לתוכו את כל הפעולות מ- <code>LoopsAndStrings.cs</code> – ה- <code>Main</code> הפעם יהיה שונה.</p>
+        </div>
+
+        <hr class="divider">
+
+        <div class="step">
+          <div class="step-label">איזו סוג לולאה מתאימה כאן?</div>
+          <p>חשבו: האם ידוע מראש כמה פעמים הלולאה תרוץ?</p>
+          <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+          <div class="hint-content">
+            לולאת <code>while</code> – בניגוד ללולאת <code>for</code> שבה ידוע מראש כמה פעמים לרוץ (למשל: אורך מחרוזת, מספר קבוע) – כאן זה לא ידוע, כי זה תלוי במה שהמשתמש יחליט לעשות. הלולאה ממשיכה כל עוד המשתמש לא בחר 0.
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="step">
+          <div class="step-label">מה תנאי העצירה של הלולאה?</div>
+          <p>מתי הלולאה אמורה להפסיק? כיצד תנסחו את התנאי?</p>
+          <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+          <div class="hint-content">
+            הלולאה תמשיך כל עוד הבחירה אינה 0. כלומר: <code>while (choice != 0)</code>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="step">
+          <div class="step-label">איך מאתחלים את משתנה הבחירה לפני הלולאה?</div>
+          <p>לולאת <code>while</code> בודקת את התנאי לפני הכניסה הראשונה. אז <code>choice</code> חייב להיות מוגדר לפני הלולאה. איזה ערך תתנו לו?</p>
+          <button class="hint-btn" onclick="toggleHint(this)">💡 רמז</button>
+          <div class="hint-content">
+            צריך ערך שיאפשר כניסה ללולאה, ושלא יתנגש עם אף בחירה אמיתית (1–5) ולא עם תנאי העצירה (0).<br>
+            הערך <code>-1</code> הוא פיתרון קלאסי: <code>int choice = -1;</code>
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="step">
+          <div class="step-label">איך מתאימים בין הבחירה לפעולה הנכונה?</div>
+          <p>יש שתי דרכים לעשות את זה. מה הן?</p>
+          <button class="hint-btn" onclick="toggleHint(this)">💡 דרך 1 – if / else if</button>
+          <div class="hint-content">
+            בודקים את הבחירה עם <code>if / else if</code>. הנה התבנית הכללית:
+            <div class="code-block">if (choice == 1)
+{
+    // run exercise 1
+}
+else if (choice == 2)
+{
+    // run exercise 2
+}
+else if (choice == 3)
+{
+    // run exercise 3
+}
+// ... and so on</div>
+          </div>
+        </div>
+
+        <div class="step">
+          <button class="hint-btn" onclick="toggleHint(this)">💡 דרך 2 – switch / case (הדרך המקצועית)</button>
+          <div class="hint-content">
+            הדרך המקצועית יותר היא <code>switch / case</code>. הנה התבנית הכללית:
+            <div class="code-block">switch (choice)
+{
+    case 1:
+        // run exercise 1
+        break;
+    case 2:
+        // run exercise 2
+        break;
+    case 3:
+        // run exercise 3
+        break;
+    // ... and so on
+}</div>
+            בחרו את הדרך שנוחה לכם יותר. שתיהן תקינות!
+          </div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="step">
+          <div class="step-label">הפלט הצפוי</div>
+          <div class="code-block">Choose exercise (0 to exit):
+1 - Count character occurrences
+2 - Count words in sentence
+3 - Print text until period
+4 - Print text between parentheses
+5 - Check if palindrome
+Your choice: 3
+Enter text: Hello, you are a great class. Let's begin.
+Text until period: Hello, you are a great class
+
+Choose exercise (0 to exit):
+...</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="step">
+          <div class="step-label">⚠️ רגע לפני שממשיכים – בדיקה אחת חשובה</div>
+          <p>האם קליטת הבחירה מהמשתמש, נמצאים <strong>בתוך</strong> לולאה- ?</p>
+          <button class="hint-btn" onclick="toggleHint(this)">💡 תזכורת מבנה</button>
+          <div class="hint-content">
+            המבנה הכללי הנכון נראה כך:
+            <div class="code-block">// ... initialization ...
+while (...)
+{
+    // ... print menu for user ...
+    // ... read user choice ...
+
+    switch (choice)
+    {
+        case 1:
+            // run exercise 1
+            break;
+        case 2:
+            // run exercise 2
+            break;
+        // ... etc
+    }
+}</div>
+            הקליטה, הבחירה, והפעלת הפעולה – כולם חייבים להיות בתוך הלולאה!
+          </div>
+        </div>
+
+        <div class="file-nudge" style="background:#eff6ff; border-color:#93c5fd; color:#1e40af; margin-top:16px;">
+          📋 עברו לדף הבדיקות <code>TestingTables.docx</code> והשלימו את טבלת הבדיקות לתרגיל 7.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== EXERCISE 8 ===== -->
+    <div class="exercise">
+      <div class="exercise-header">תרגיל 8 – בדיקות</div>
+      <div class="exercise-body">
+        <p>הבדיקות בוצעו לאורך כל התרגילים – בכל תרגיל מילאתם את טבלת הבדיקות בדף הבדיקות. אם לא עשיתם זאת עדיין – חזרו לכל תרגיל והשלימו.</p>
+      </div>
+    </div>
+
+
+    <!-- ===== BONUS ===== -->
+    <div class="exercise">
+      <div class="exercise-header">
+        <span class="advanced-tag">אתגר – רשות</span>
+        תרגיל 10 – ציור שורות אקראי
+      </div>
+      <div class="exercise-body">
+        <div class="task-description">
+          התוכנית מציירת שורות. לכל שורה:
+          <ol>
+            <li>מגרילה כמה עמודות יהיו (0–6). אם 0 – סיום.</li>
+            <li>מגרילה תו: 1=<code>@</code>, 2=<code>#</code>, 3=<code>$</code></li>
+            <li>לכל עמודה: מגרילה כמה תווים (3–5) ומציירת <code>(תווים)</code></li>
+          </ol>
+        </div>
+        <div class="step">
+          <p>זהו תרגיל מורכב יותר – נסו לפרק אותו לחלקים קטנים ולכתוב פעולה לכל חלק.</p>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end later-section -->
+
+</div>
+
+<script>
+  function toggleHint(btn) {
+    const hint = btn.nextElementSibling;
+    if (hint.classList.contains('visible')) {
+      hint.classList.remove('visible');
+    } else {
+      hint.classList.add('visible');
+    }
+  }
+</script>
+
+</body>
+</html>
